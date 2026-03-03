@@ -1,0 +1,27 @@
+# Secrets and env (never commit)
+.env
+
+# Runtime state
+thread_sessions.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+venv/
+.venv/
+env/
+.env.local
+.env.*.local
+
+# IDE / debug
+.cursor/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
