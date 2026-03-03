@@ -184,7 +184,7 @@ If the agent run fails or times out and you suspect it was waiting for input, ru
 |------|---------|
 | `slack_agent.py` | Entrypoint: creates Bolt/Flask apps, registers handlers, serves `/slack/events`. Run with `python slack_agent.py`. |
 | `config.json` | Default values for AGENT_*, QUICK_CMD_*, STOP_PHRASES; edit to change defaults. |
-| `config.py` | Loads `.env` and `config.json`; env vars override JSON. Exposes constants to the app. |
+| `utils/config.py` | Loads `.env` and `config.json`; env vars override JSON. Exposes constants to the app. |
 | `utils/` | Package: session store, thread state, quick commands, tool formatting, agent runner, Slack upload, worker, handlers. |
 | `.env` | Your secrets and `AGENT_WORKSPACE`; copy from `.env.example`. Do not commit (see `.gitignore`). |
 | `thread_sessions.json` | Created at runtime; maps Slack thread IDs to Cursor session IDs for resume. |
