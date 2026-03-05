@@ -74,6 +74,9 @@ AGENT_STREAM_PARTIAL_OUTPUT = _env_bool(
 QUICK_CMD_TIMEOUT = _env_int("QUICK_CMD_TIMEOUT", _json.get("QUICK_CMD_TIMEOUT", 30))
 QUICK_CMD_MAX_OUTPUT_LEN = _env_int("QUICK_CMD_MAX_OUTPUT_LEN", _json.get("QUICK_CMD_MAX_OUTPUT_LEN", 3500))
 
+_blocked = _json.get("QUICK_CMD_BLOCKED", [])
+QUICK_CMD_BLOCKED: frozenset[str] = frozenset(_blocked) if isinstance(_blocked, list) else frozenset()
+
 THREAD_SESSIONS_PATH = os.path.join(_PROJECT_ROOT, "thread_sessions.json")
 
 _stop = _json.get("STOP_PHRASES", ["stop", "cancel", "abort", "stop agent", "cancel agent", "abort agent"])
