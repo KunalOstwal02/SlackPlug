@@ -85,8 +85,11 @@ def handle_mention(event, say, logger):
 
     quick = quick_commands.get_quick_command(prompt)
     if quick is not None:
-        cmd, shell = quick
-        stdout, stderr, returncode = quick_commands.run_quick_command(cmd, shell, config.AGENT_WORKSPACE)
+        cmd, err = quick
+        if err is not None:
+            say(text=f"❌ {err}", channel=channel, thread_ts=thread_ts)
+            return
+        stdout, stderr, returncode = quick_commands.run_quick_command(cmd, config.AGENT_WORKSPACE)
         out = stdout.strip() or "(no output)"
         if stderr.strip():
             out += f"\n\nstderr:\n```\n{stderr.strip()}\n```"
